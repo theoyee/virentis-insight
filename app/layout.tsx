@@ -3,8 +3,8 @@ import './globals.css'; // Global styles
 import { SessionProvider } from '@/components/common/SessionProvider';
 
 export const metadata: Metadata = {
-  title: 'My Google AI Studio App',
-  description: 'My Google AI Studio App',
+  title: 'Virentis Insight',
+  description: 'deep learning plant diseasedl detection system',
 };
 
 export default function RootLayout({children}: {children: React.ReactNode}) {
