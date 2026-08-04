@@ -1,0 +1,6 @@
+{
+  "name": "Virentis Insight",
+  "description": "Enterprise-grade AI plant disease detection platform powered by Deep Learning.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
