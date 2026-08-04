@@ -338,7 +338,7 @@ export default function DashboardPage() {
                 <button
                   type="button"
                   onClick={() => signIn('credentials', { callbackUrl: '/', email: 'farmer@example.com', name: 'Demo Farmer' })}
-                  className="px-2.5 py-1.5 bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 text-neutral-300 rounded-lg text-xs font-bold transition-colors cursor-pointer"
+                  className="hidden px-2.5 py-1.5 bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 text-neutral-300 rounded-lg text-xs font-bold transition-colors cursor-pointer"
                 >
                   Demo Sign-In
                 </button>
