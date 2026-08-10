@@ -11,15 +11,15 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'No image file uploaded' }, { status: 400 });
     }
 
-    // 1. Attempt diagnostic classification with FastAPI at http://pppp.com/
+    // 1. Attempt diagnostic classification with FastAPI at https://agrifuard-deep-learning.onrender.com/
     let predictionData: PredictionData | null = null;
     let fastApiSuccess = false;
     let fastApiInferenceTimeMs = 0;
 
     const startTime = Date.now();
     try {
-      console.log('Attempting diagnostic uplink to FastAPI at http://pppp.com/');
-      const fastApiUrl = 'http://pppp.com/';
+      console.log('Attempting diagnostic uplink to FastAPI at https://agrifuard-deep-learning.onrender.com/predict');
+      const fastApiUrl = 'https://agrifuard-deep-learning.onrender.com/predict';
 
       const apiFormData = new FormData();
       apiFormData.append('file', file);
@@ -47,7 +47,7 @@ export async function POST(req: NextRequest) {
         try {
           const predictController = new AbortController();
           const pTimeoutId = setTimeout(() => predictController.abort(), 3000);
-          const responsePredict = await fetch('http://pppp.com/predict', {
+          const responsePredict = await fetch('https://agrifuard-deep-learning.onrender.com//predict', {
             method: 'POST',
             body: apiFormData,
             signal: predictController.signal,
@@ -131,7 +131,7 @@ export async function POST(req: NextRequest) {
         };
       }
     } catch (err) {
-      console.warn('Failed to contact FastAPI at http://pppp.com/. Proceeding with Gemini/Fallback pipeline.', err);
+      console.warn('Failed to contact FastAPI at https://agrifuard-deep-learning.onrender.com/. Proceeding with Gemini/Fallback pipeline.', err);
     }
 
     if (predictionData) {
